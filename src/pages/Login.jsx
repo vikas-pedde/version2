@@ -15,11 +15,16 @@ export default function Login() {
     setStep(2);
   };
 
-  const handleSubmit = (e) => {
+ const handleSubmit = (e) => {
     e.preventDefault();
-    // In the future, this is where you connect to the backend API.
-    // For now, it routes directly to the home dashboard.
-    navigate('/home');
+    // Save the role to local storage so the rest of the app knows who is logged in!
+    localStorage.setItem('userRole', role); 
+    
+    if (role === 'mentor') {
+      navigate('/home');
+    } else {
+      navigate('/learner-home');
+    }
   };
 
   return (
